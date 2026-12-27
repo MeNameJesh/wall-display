@@ -25,10 +25,10 @@ body{font-family:"Barlow Semi Condensed","Roboto Condensed",Arial,sans-serif;bac
 button,input{font:inherit}
 [hidden]{display:none!important}
 
-#board{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1.75fr) minmax(0,1fr)}
+#board{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1.75fr) minmax(0,1fr) auto}
 
 /* trains */
-#trains{display:flex;flex-direction:column;min-height:0;padding:var(--pad);padding-bottom:0;background:var(--red)}
+#trains{display:flex;flex-direction:column;min-height:0;padding:var(--pad);padding-bottom:8px;background:var(--red)}
 .head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
 .head h1{font-weight:600;font-size:clamp(26px,5.6vmin,48px);line-height:1.05}
 .head p{font-size:clamp(17px,3.3vmin,27px);line-height:1.3;color:var(--on-red-soft)}
@@ -59,13 +59,13 @@ button,input{font:inherit}
 .wx dt{font-size:clamp(17px,3.3vmin,26px);color:var(--ink-soft)}
 .wx dd{font-weight:600;font-size:clamp(21px,4.3vmin,36px);text-align:right;line-height:1.1}
 .wx dd small{display:block;font-weight:400;font-size:.68em;color:var(--ink-soft);margin-top:.15em}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:clamp(14px,2.3vmin,18px);color:var(--ink-soft)}
-.foot a{color:inherit}
-.foot button{border:0;background:none;color:inherit;text-decoration:underline;padding:8px 0;cursor:pointer}
+.foot{background:var(--concrete);display:flex;justify-content:flex-end;padding:0 calc(var(--pad) - 8px) 4px}
+.foot button{border:0;background:none;color:var(--ink-soft);font-size:clamp(15px,2.6vmin,20px);line-height:1;padding:11px 8px;cursor:pointer}
+.has-movies .foot{background:var(--velvet)}
 
 /* movies */
-#board.has-movies{grid-template-rows:minmax(0,1.6fr) minmax(0,1fr) auto}
-#movies{background:var(--velvet);color:var(--on-red);padding:clamp(9px,1.3vh,16px) 0 clamp(12px,1.6vh,20px);min-width:0}
+#board.has-movies{grid-template-rows:minmax(0,1.75fr) minmax(0,1fr) auto auto}
+#movies{background:var(--velvet);color:var(--on-red);padding:clamp(9px,1.3vh,16px) 0 4px;min-width:0}
 #movies .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 var(--pad) clamp(7px,1vh,12px)}
 #movies h2{font-weight:600;font-size:clamp(20px,3.9vmin,32px);line-height:1.1}
 #movies .bar p{font-size:clamp(15px,2.7vmin,21px);color:var(--on-red-soft)}
@@ -98,16 +98,20 @@ button,input{font:inherit}
 #setup .btn.main{background:#8b1626;border-color:#8b1626;color:#fff}
 #setup .err{color:#ff9f9f;font-weight:600}
 #setup a{color:inherit}
-#setup .credit{font-size:16px;color:var(--ink-soft);border-top:1px solid var(--concrete-line);padding-top:14px}
+#status div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--concrete-line)}
+#status dt{color:var(--ink-soft)}
+#status dd{font-weight:600}
+#setup .credit{display:grid;gap:8px;font-size:16px;color:var(--ink-soft);border-top:1px solid var(--concrete-line);padding-top:14px}
 #setup .credit img{height:13px;margin-right:8px;vertical-align:-1px}
 :focus-visible{outline:3px solid #8ab4f8;outline-offset:3px}
 #trains :focus-visible{outline-color:#fff}
 
 @media (orientation:landscape){
-  #board{grid-template-rows:none;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  #board{grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .foot{grid-column:1/3}
   #trains{padding-bottom:var(--pad)}
   .wx{grid-template-columns:1fr;align-content:center}
-  #board.has-movies{grid-template-rows:minmax(0,1fr) auto}
+  #board.has-movies{grid-template-rows:minmax(0,1fr) auto auto}
   #board.has-movies #trains{grid-area:1/1}
   #board.has-movies #weather{grid-area:1/2}
   #movies{grid-area:2/1/3/3}
@@ -134,12 +138,12 @@ button,input{font:inherit}
         <div><dt>Wind</dt><dd id="wind">–</dd></div>
       </dl>
     </div>
-    <div class="foot"><span id="fresh"></span><span>Weather by <a href="https://open-meteo.com/">Open-Meteo</a></span><button id="openSetup" type="button">Settings</button></div>
   </section>
   <section id="movies" aria-label="New movies" hidden>
     <div class="bar"><h2 id="moviesHead">Regal's New Releases</h2><p id="moviesNote"></p></div>
     <div id="reel"></div>
   </section>
+  <div class="foot"><button id="openSetup" type="button">Settings</button></div>
 </main>
 
 <dialog id="film" aria-labelledby="filmTitle">
@@ -152,7 +156,7 @@ button,input{font:inherit}
 
 <section id="setup" hidden>
   <form id="keyForm" autocomplete="off">
-    <h2>Connect the train times</h2>
+    <h2 id="setupHead">Settings</h2>
     <p>Paste your free key from <a href="https://developer.wmata.com/" target="_blank" rel="noopener">developer.wmata.com</a>. It's saved only in this browser, on this device.</p>
     <p class="err" id="keyErr" role="alert" hidden></p>
     <label>WMATA key<input id="keyInput" name="wmata-key" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
@@ -161,7 +165,16 @@ button,input{font:inherit}
       <button class="btn" type="button" id="sampleBtn">Show sample data</button>
       <button class="btn" type="button" id="closeSetup" hidden>Close</button>
     </div>
-    <p class="credit"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" onerror="this.remove()">Movie posters and summaries come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <dl id="status">
+      <div><dt>Trains updated</dt><dd id="stTrains"></dd></div>
+      <div><dt>Weather updated</dt><dd id="stWeather"></dd></div>
+      <div><dt>Movie list updated</dt><dd id="stMovies"></dd></div>
+    </dl>
+    <div class="credit">
+      <p>Train times marked "about" are estimates, based on when the train is due to leave Glenmont.</p>
+      <p>Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>
+      <p><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" onerror="this.remove()">Movie posters and summaries come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
   </form>
 </section>
 
@@ -170,6 +183,8 @@ button,input{font:inherit}
 const CONFIG = {
   station: "B08",                    // Silver Spring
   lat: 38.99395, lon: -77.03102,     // Silver Spring station
+  origin: { station: "B11", minutes: 9 },   // Glenmont, where these trains start, and the ride from there to here
+  maxTrains: 4,
   minMinutes: 5,                     // hide trains arriving sooner than this (0 = show them all)
   trainEverySec: 25,                 // how often to refresh trains while the screen is on
   weatherEveryMin: 10,
@@ -207,6 +222,22 @@ const rank = m => m === "BRD" ? -2 : m === "ARR" ? -1 : /^\d+$/.test(m) ? +m : 9
 /* Boarding, arriving and trains with no time yet can't be confirmed as far enough away, so they're hidden too. */
 const farEnough = t => !CONFIG.minMinutes || (/^\d+$/.test(t.Min) && +t.Min >= CONFIG.minMinutes);
 
+/* The feed for this station only covers the next few trains. Later ones are still waiting at Glenmont,
+   so take their departure time from there and add the ride. Those are marked as estimates. */
+function combine(list){
+  const mins = t => t.Min === "BRD" || t.Min === "ARR" ? 0 : /^\d+$/.test(t.Min) ? +t.Min : null;
+  const here = list.filter(t => t.LocationCode !== CONFIG.origin.station);
+  const last = Math.max(-1, ...here.map(mins).filter(m => m !== null));
+  const used = new Set(), later = [];
+  for (const t of list) {
+    if (t.LocationCode !== CONFIG.origin.station || mins(t) === null) continue;
+    const at = mins(t) + CONFIG.origin.minutes;
+    if (at <= last + 2 || used.has(at)) continue;               // already listed here, or a duplicate entry
+    used.add(at); later.push({ ...t, Min: String(at), estimated: true });
+  }
+  return [...here, ...later];
+}
+
 async function getJSON(url){
   const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 10000);
   try {
@@ -224,8 +255,8 @@ async function loadTrains(){
   let wait = CONFIG.trainEverySec * 1000;
   try {
     const data = sample ? sampleTrains() : await getJSON(
-      `https://api.wmata.com/StationPrediction.svc/json/GetPrediction/${CONFIG.station}?api_key=${encodeURIComponent(store.get())}`);
-    const all = (data.Trains || []).filter(towardCity);
+      `https://api.wmata.com/StationPrediction.svc/json/GetPrediction/${CONFIG.station},${CONFIG.origin.station}?api_key=${encodeURIComponent(store.get())}`);
+    const all = combine((data.Trains || []).filter(towardCity));
     trains = all.filter(farEnough).sort((a, b) => rank(a.Min) - rank(b.Min));
     tooSoon = all.length - trains.length;
     trainsAt = Date.now(); trainFails = 0; keyWorked = true;
@@ -253,14 +284,14 @@ function drawTrains(){
   if (!trains.length) return say("No trains listed toward Shady Grove.", "Metro may be closed for the night, or trains are too far out to predict.");
   $("trainMsg").hidden = true;
   const list = $("list"); list.hidden = false; list.textContent = "";
-  for (const t of trains.slice(0, 5)) {
+  for (const t of trains.slice(0, CONFIG.maxTrains)) {
     const li = document.createElement("li"), row = document.createElement("div"), m = document.createElement("div"), at = document.createElement("div");
     row.className = "row"; m.className = "mins"; at.className = "at";
     const n = /^\d+$/.test(t.Min) ? +t.Min : null;
     if (n !== null) {
       m.textContent = n;
       const s = document.createElement("small"); s.textContent = "min"; m.append(s);
-      at.textContent = hm(new Date(trainsAt + n * 60000));
+      at.textContent = (t.estimated ? "about " : "") + hm(new Date(trainsAt + n * 60000));
     } else {
       m.classList.add("word");
       m.textContent = t.Min === "ARR" ? "Arriving" : t.Min === "BRD" ? "Boarding" : "No time yet";
@@ -401,7 +432,9 @@ function tick(){
   if (gap > 5000 && !document.hidden) return wake();           // the tablet slept without telling the page
   $("clock").textContent = hm(now);
   $("date").textContent = fmt(now, { weekday: "short", month: "short", day: "numeric" });
-  $("fresh").textContent = sample ? "Sample data" : trainsAt ? "Trains as of " + hm(new Date(trainsAt)) : "";
+  const when = t => sample ? "Sample data" : t ? hm(new Date(t)) : "Not yet";
+  $("stTrains").textContent = when(trainsAt); $("stWeather").textContent = when(weatherAt);
+  $("stMovies").textContent = sample ? "Sample data" : moviesChecked ? md(moviesChecked) : "Not set up";
   if (trains && Date.now() - trainsAt > 120000) {              // never show old arrival times as if they were live
     trains = null; say("Checking trains.", "The last times were too old to trust.");
   }
@@ -421,7 +454,9 @@ setInterval(tick, 1000);
 /* ---- setup screen ---- */
 function showSetup(){
   $("setup").hidden = false; $("board").inert = true; $("keyErr").hidden = true;
-  $("keyInput").value = store.get(); $("closeSetup").hidden = !(store.get() || sample);
+  $("keyInput").value = store.get();
+  const first = !(store.get() || sample);                       // nothing to report until the page is set up
+  $("closeSetup").hidden = $("status").hidden = first; $("setupHead").textContent = first ? "Connect the train times" : "Settings";
 }
 function hideSetup(){ $("setup").hidden = true; $("board").inert = false; }
 $("openSetup").onclick = showSetup;
