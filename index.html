@@ -170,6 +170,7 @@ button,input{font:inherit}
 const CONFIG = {
   station: "B08",                    // Silver Spring
   lat: 38.99395, lon: -77.03102,     // Silver Spring station
+  minMinutes: 5,                     // hide trains arriving sooner than this (0 = show them all)
   trainEverySec: 25,                 // how often to refresh trains while the screen is on
   weatherEveryMin: 10,
   posterSpeed: 16,                   // how fast the posters drift, in pixels per second (0 = still)
@@ -184,7 +185,7 @@ const store = {
   set(v){ this.mem = v; try { v ? localStorage.setItem(STORE, v) : localStorage.removeItem(STORE); } catch {} }
 };
 let sample = new URLSearchParams(location.search).has("sample");
-let trains = null, trainsAt = 0, weatherAt = 0, keyWorked = false;
+let trains = null, tooSoon = 0, trainsAt = 0, weatherAt = 0, keyWorked = false;
 let trainTimer, weatherTimer, trainFails = 0, weatherFails = 0, busy = false;
 
 const fmt = (d, o) => new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.timeZone, ...o }).format(d);
@@ -202,6 +203,9 @@ function towardCity(t){
   return t.Group === "2";
 }
 const rank = m => m === "BRD" ? -2 : m === "ARR" ? -1 : /^\d+$/.test(m) ? +m : 999;
+
+/* Boarding, arriving and trains with no time yet can't be confirmed as far enough away, so they're hidden too. */
+const farEnough = t => !CONFIG.minMinutes || (/^\d+$/.test(t.Min) && +t.Min >= CONFIG.minMinutes);
 
 async function getJSON(url){
   const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 10000);
@@ -221,7 +225,9 @@ async function loadTrains(){
   try {
     const data = sample ? sampleTrains() : await getJSON(
       `https://api.wmata.com/StationPrediction.svc/json/GetPrediction/${CONFIG.station}?api_key=${encodeURIComponent(store.get())}`);
-    trains = (data.Trains || []).filter(towardCity).sort((a, b) => rank(a.Min) - rank(b.Min));
+    const all = (data.Trains || []).filter(towardCity);
+    trains = all.filter(farEnough).sort((a, b) => rank(a.Min) - rank(b.Min));
+    tooSoon = all.length - trains.length;
     trainsAt = Date.now(); trainFails = 0; keyWorked = true;
     drawTrains();
   } catch (e) {
@@ -243,6 +249,7 @@ async function loadTrains(){
 
 function drawTrains(){
   if (!trains) return;
+  if (!trains.length && tooSoon) return say(`No trains ${CONFIG.minMinutes} or more minutes away yet.`, "Closer trains are hidden. The next one will appear once Metro predicts it.");
   if (!trains.length) return say("No trains listed toward Shady Grove.", "Metro may be closed for the night, or trains are too far out to predict.");
   $("trainMsg").hidden = true;
   const list = $("list"); list.hidden = false; list.textContent = "";
@@ -356,7 +363,7 @@ function drawMovies(checked){
 }
 function drift(now){
   const dt = Math.min(now - reelLast, 100) / 1000; reelLast = now;
-  if (reelPeriod && !$("film").open) {
+  if (reelPeriod) {                                            // keeps going behind an open movie, too
     const reel = $("reel");
     if (now < reelPausedUntil) reelPos = reel.scrollLeft;
     else { reelPos = (reelPos + CONFIG.posterSpeed * dt) % reelPeriod; reel.scrollLeft = reelPos; }
@@ -364,8 +371,13 @@ function drift(now){
   requestAnimationFrame(drift);
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && CONFIG.posterSpeed) requestAnimationFrame(drift);
-for (const ev of ["pointerdown", "touchmove", "wheel", "focusin"]) $("reel").addEventListener(ev, () => { reelPausedUntil = performance.now() + 5000; }, { passive: true });
-$("reel").addEventListener("click", e => { const b = e.target.closest(".film"); if (b) openFilm(films[b.dataset.i]); });
+/* Swiping pauses the drift briefly so it doesn't fight your finger. A tap doesn't. */
+const pauseReel = ms => { reelPausedUntil = Math.max(reelPausedUntil, performance.now() + ms); };
+$("reel").addEventListener("pointerdown", () => pauseReel(400), { passive: true });
+for (const ev of ["touchmove", "pointercancel", "wheel"]) $("reel").addEventListener(ev, () => pauseReel(2500), { passive: true });
+$("reel").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) pauseReel(5000); });
+$("film").addEventListener("close", () => { reelPausedUntil = 0; });
+$("reel").addEventListener("click", e => { reelPausedUntil = 0; const b = e.target.closest(".film"); if (b) openFilm(films[b.dataset.i]); });
 let resizeTimer; addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (films) drawMovies(moviesChecked); }, 200); });
 
 function openFilm(f){
@@ -428,7 +440,7 @@ function reset(){
 
 /* ---- sample data ---- */
 const T = (Min, DestinationName, DestinationCode, Group) => ({ Car: "8", Line: "RD", Min, DestinationName, DestinationCode, Group });
-const sampleTrains = () => ({ Trains: [T("ARR","Glenmont","B11","1"), T("4","Shady Grove","A15","2"), T("12","Shady Grove","A15","2"), T("24","Shady Grove","A15","2")] });
+const sampleTrains = () => ({ Trains: [T("ARR","Glenmont","B11","1"), T("3","Shady Grove","A15","2"), T("9","Shady Grove","A15","2"), T("17","Shady Grove","A15","2"), T("26","Shady Grove","A15","2")] });
 const sampleWeather = () => ({ current: { temperature_2m: 38, weather_code: 3 }, daily: { temperature_2m_max: [44], temperature_2m_min: [31],
   precipitation_probability_max: [35], wind_speed_10m_max: [11], wind_gusts_10m_max: [22], wind_direction_10m_dominant: [315] } });
 const F = (title, rating, runtime, genres, summary) => ({ title, rating, runtime, genres, summary, poster: null, opened: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10) });
