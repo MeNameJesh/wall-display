@@ -5,7 +5,7 @@ import { readFile, writeFile } from "node:fs/promises";
 /* ---- Things you might change ---- */
 const SEARCH = "Regal Majestic Silver Spring showtimes";
 const LOCATION = "Silver Spring, Maryland, United States";
-const NEW_FOR_DAYS = 7;        // how long a movie counts as new
+const NEW_FOR_DAYS = 14;        // how long a movie counts as new
 const FORGET_AFTER_DAYS = 21;  // a movie that comes back after this long counts as new again
 /* --------------------------------- */
 
