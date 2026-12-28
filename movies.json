@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "movies": [
   {
    "title": "Jumanji: Open World",
@@ -71,7 +71,7 @@
     "Action",
     "Thriller"
    ],
-   "summary": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments."
+   "summary": "A ruthless assassin known as King finds his life taking an unexpected turn when he crosses paths with Mahek, a young woman seeking vengeance for the brutal murder of her family. As he takes her under his wing and helps her prepare for a dangerous pursuit of justice, the two find themselves drawn into a violent world of crime, buried secrets and shifting loyalties."
   },
   {
    "title": "The Angry Birds Movie 3",
@@ -116,43 +116,43 @@
  "seen": {
   "avengersdoomsday": {
    "first": "2026-12-18",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "jumanjiopenworld": {
    "first": "2026-12-25",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "dunepartthree": {
    "first": "2026-12-18",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "theangrybirdsmovie3": {
    "first": "2026-12-23",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "werwulf": {
    "first": "2026-12-25",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "mrirrelevant": {
    "first": "2026-12-25",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "thedebut": {
    "first": "2026-12-25",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "thehungergamessunriseonthereaping": {
    "first": "2026-11-20",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "king": {
    "first": "2026-12-23",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   },
   "dada": {
    "first": "2026-12-24",
-   "last": "2026-12-27"
+   "last": "2026-12-28"
   }
  }
 }
