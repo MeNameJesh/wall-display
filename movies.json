@@ -1,6 +1,28 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "movies": [
+  {
+   "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
+   "opened": "2026-12-29",
+   "poster": null,
+   "rating": "",
+   "runtime": 0,
+   "genres": [],
+   "summary": ""
+  },
+  {
+   "title": "The Secret Lives of Baba Segi's Wives",
+   "opened": "2026-12-29",
+   "poster": "/6khwtQpSPI6MfDrqekz8vMwsYlZ.jpg",
+   "rating": "R",
+   "runtime": 119,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ],
+   "summary": "A rich patriarch's delicate family falls apart when his youngest of four wives cannot have a child."
+  },
   {
    "title": "Jumanji: Open World",
    "opened": "2026-12-25",
@@ -89,7 +111,7 @@
   {
    "title": "Avengers: Doomsday",
    "opened": "2026-12-18",
-   "poster": "/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+   "poster": "/bh2OuKvq19jBHsloUVCfPSZZw81.jpg",
    "rating": "PG-13",
    "runtime": 152,
    "genres": [
@@ -116,43 +138,51 @@
  "seen": {
   "avengersdoomsday": {
    "first": "2026-12-18",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "jumanjiopenworld": {
    "first": "2026-12-25",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "dunepartthree": {
    "first": "2026-12-18",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "theangrybirdsmovie3": {
    "first": "2026-12-23",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "werwulf": {
    "first": "2026-12-25",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "mrirrelevant": {
    "first": "2026-12-25",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "thedebut": {
    "first": "2026-12-25",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "thehungergamessunriseonthereaping": {
    "first": "2026-11-20",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "king": {
    "first": "2026-12-23",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "dada": {
    "first": "2026-12-24",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
+  },
+  "btsworldtourariranginjakartaliveviewing": {
+   "first": "2026-12-29",
+   "last": "2026-12-29"
+  },
+  "thesecretlivesofbabasegiswives": {
+   "first": "2026-12-29",
+   "last": "2026-12-29"
   }
  }
 }
