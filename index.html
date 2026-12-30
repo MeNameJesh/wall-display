@@ -224,9 +224,16 @@ const farEnough = t => !CONFIG.minMinutes || (/^\d+$/.test(t.Min) && +t.Min >= C
 
 /* The feed for this station only covers the next few trains. Later ones are still waiting at Glenmont,
    so take their departure time from there and add the ride. Those are marked as estimates. */
+/* The feed sometimes lists one train twice. Two trains can't reach the same platform in the same minute,
+   so keep one per minute and destination. */
+function dropRepeats(list){
+  const seen = new Set();
+  return list.filter(t => { const id = t.Min + "|" + (t.DestinationCode || t.DestinationName);
+    return !/^\d+$/.test(t.Min) || (!seen.has(id) && !!seen.add(id)); });
+}
 function combine(list){
   const mins = t => t.Min === "BRD" || t.Min === "ARR" ? 0 : /^\d+$/.test(t.Min) ? +t.Min : null;
-  const here = list.filter(t => t.LocationCode !== CONFIG.origin.station);
+  const here = dropRepeats(list.filter(t => t.LocationCode !== CONFIG.origin.station));
   const last = Math.max(-1, ...here.map(mins).filter(m => m !== null));
   const used = new Set(), later = [];
   for (const t of list) {
