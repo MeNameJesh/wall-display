@@ -157,11 +157,11 @@ button,input{font:inherit}
 <section id="setup" hidden>
   <form id="keyForm" autocomplete="off">
     <h2 id="setupHead">Settings</h2>
-    <p>Paste your free key from <a href="https://developer.wmata.com/" target="_blank" rel="noopener">developer.wmata.com</a>. It's saved only in this browser, on this device.</p>
+    <p>Paste your free key from <a href="https://developer.wmata.com/" target="_blank" rel="noopener">developer.wmata.com</a>, or your relay address if you set one up. It's saved only in this browser, on this device.</p>
     <p class="err" id="keyErr" role="alert" hidden></p>
-    <label>WMATA key<input id="keyInput" name="wmata-key" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+    <label>WMATA key or relay address<input id="keyInput" name="wmata-key" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
     <div class="acts">
-      <button class="btn main" type="submit">Save key</button>
+      <button class="btn main" type="submit">Save</button>
       <button class="btn" type="button" id="sampleBtn">Show sample data</button>
       <button class="btn" type="button" id="closeSetup" hidden>Close</button>
     </div>
@@ -248,13 +248,16 @@ async function getJSON(url){
 }
 
 /* ---- trains ---- */
+/* Settings takes either a WMATA key or the address of a relay that holds the key (for devices that can't reach Metro directly). */
+const isRelay = v => /^https:\/\//i.test(v);
+const cleanKey = v => { v = v.replace(/\s/g, ""); return v.includes(".") ? "https://" + v.replace(/^https?:\/\//i, "") : v; };
 async function loadTrains(){
   clearTimeout(trainTimer);
   if (busy || document.hidden || (!sample && !store.get())) return;
   busy = true;
   let wait = CONFIG.trainEverySec * 1000;
   try {
-    const data = sample ? sampleTrains() : await getJSON(
+    const data = sample ? sampleTrains() : await getJSON(isRelay(store.get()) ? store.get() :
       `https://api.wmata.com/StationPrediction.svc/json/GetPrediction/${CONFIG.station},${CONFIG.origin.station}?api_key=${encodeURIComponent(store.get())}`);
     const all = combine((data.Trains || []).filter(towardCity));
     trains = all.filter(farEnough).sort((a, b) => rank(a.Min) - rank(b.Min));
@@ -264,14 +267,16 @@ async function loadTrains(){
   } catch (e) {
     trainFails++;
     if (e.status === 401 || e.status === 403) {
-      say("Metro didn't accept the key.", "Check that you copied all of it and subscribed to the Default Tier at developer.wmata.com.", true);
+      say("Metro didn't accept the key.", isRelay(store.get()) ? "Check the WMATA_KEY secret saved in your relay."
+        : "Check that you copied all of it and subscribed to the Default Tier at developer.wmata.com.", true);
       trains = null; busy = false; return;
     }
     wait = Math.min(2000 * 2 ** (trainFails - 1), 30000);      // Wi-Fi can take a moment after waking
     if (!trains && trainFails > 2) {
-      if (e.status) say("Metro's train feed isn't answering.", `It returned error ${e.status}. Trying again automatically.`);
+      if (e.status) say(isRelay(store.get()) ? "The train relay isn't working." : "Metro's train feed isn't answering.", `It returned error ${e.status}. Trying again automatically.`);
       else say("Can't reach Metro's train feed.", keyWorked ? "Check the Wi-Fi on this device. Trying again automatically."
-        : "Check the Wi-Fi first. If that's working, check the key.", !keyWorked);
+        : isRelay(store.get()) ? "Check the Wi-Fi first. If that's working, check the relay address."
+        : "Check the Wi-Fi first. If that's working, this device may not be able to connect to Metro directly.", !keyWorked);
     }
   }
   busy = false;
@@ -309,7 +314,7 @@ function say(main, detail, offerKey){
   $("list").hidden = true; $("list").textContent = "";
   const box = $("trainMsg"); box.hidden = false; box.textContent = "";
   for (const text of [main, detail]) if (text) { const p = document.createElement("p"); p.textContent = text; box.append(p); }
-  if (offerKey) { const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "Change key"; b.onclick = () => showSetup(); box.append(b); }
+  if (offerKey) { const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "Open Settings"; b.onclick = () => showSetup(); box.append(b); }
 }
 
 /* ---- weather ---- */
@@ -464,8 +469,8 @@ $("closeSetup").onclick = hideSetup;
 $("sampleBtn").onclick = () => { sample = true; reset(); };
 $("keyForm").onsubmit = e => {
   e.preventDefault();
-  const v = $("keyInput").value.trim();
-  if (!v) { $("keyErr").textContent = "Paste a key first."; $("keyErr").hidden = false; return; }
+  const v = cleanKey($("keyInput").value);
+  if (!v) { $("keyErr").textContent = "Paste a key or relay address first."; $("keyErr").hidden = false; return; }
   store.set(v); sample = false; keyWorked = false; reset();
 };
 function reset(){
