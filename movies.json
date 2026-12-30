@@ -1,15 +1,6 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "movies": [
-  {
-   "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
-   "opened": "2026-12-29",
-   "poster": null,
-   "rating": "",
-   "runtime": 0,
-   "genres": [],
-   "summary": ""
-  },
   {
    "title": "The Secret Lives of Baba Segi's Wives",
    "opened": "2026-12-29",
@@ -111,7 +102,7 @@
   {
    "title": "Avengers: Doomsday",
    "opened": "2026-12-18",
-   "poster": "/bh2OuKvq19jBHsloUVCfPSZZw81.jpg",
+   "poster": "/hMotqODyfCeyKCgZSrjAskZ10zt.jpg",
    "rating": "PG-13",
    "runtime": 152,
    "genres": [
@@ -138,43 +129,43 @@
  "seen": {
   "avengersdoomsday": {
    "first": "2026-12-18",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "jumanjiopenworld": {
    "first": "2026-12-25",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "dunepartthree": {
    "first": "2026-12-18",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "theangrybirdsmovie3": {
    "first": "2026-12-23",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "werwulf": {
    "first": "2026-12-25",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "mrirrelevant": {
    "first": "2026-12-25",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "thedebut": {
    "first": "2026-12-25",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "thehungergamessunriseonthereaping": {
    "first": "2026-11-20",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "king": {
    "first": "2026-12-23",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "dada": {
    "first": "2026-12-24",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "btsworldtourariranginjakartaliveviewing": {
    "first": "2026-12-29",
@@ -182,7 +173,7 @@
   },
   "thesecretlivesofbabasegiswives": {
    "first": "2026-12-29",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   }
  }
 }
