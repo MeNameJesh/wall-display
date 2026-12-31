@@ -1,6 +1,32 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "movies": [
+  {
+   "title": "Mysaa",
+   "opened": "2026-12-31",
+   "poster": "/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+   "rating": "NR",
+   "runtime": 149,
+   "genres": [
+    "Action",
+    "Drama",
+    "Thriller"
+   ],
+   "summary": "A fearless young police officer faces institutional corruption and political unrest in her pursuit of a serial killer with links to her own tragic past."
+  },
+  {
+   "title": "Pendulum",
+   "opened": "2026-12-31",
+   "poster": "/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
+   "rating": "R",
+   "runtime": 109,
+   "genres": [
+    "Mystery",
+    "Horror",
+    "Thriller"
+   ],
+   "summary": "After a shared tragedy, married couple Patrick and Abigail travel to a secluded new-age retreat in New Mexico for healing. As Abigail leans deeper into the teachings of enigmatic group leader Ella-Rose, Patrick's paranoia mounts over whether they're dealing with a cult—or his own unraveling grip on reality."
+  },
   {
    "title": "The Secret Lives of Baba Segi's Wives",
    "opened": "2026-12-29",
@@ -49,7 +75,7 @@
     "Comedy",
     "Drama"
    ],
-   "summary": "When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director."
+   "summary": "When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show's domineering director."
   },
   {
    "title": "Werwulf",
@@ -93,8 +119,8 @@
    "rating": "PG",
    "runtime": 98,
    "genres": [
-    "Adventure",
     "Animation",
+    "Adventure",
     "Comedy"
    ],
    "summary": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world."
@@ -129,43 +155,43 @@
  "seen": {
   "avengersdoomsday": {
    "first": "2026-12-18",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "jumanjiopenworld": {
    "first": "2026-12-25",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "dunepartthree": {
    "first": "2026-12-18",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "theangrybirdsmovie3": {
    "first": "2026-12-23",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "werwulf": {
    "first": "2026-12-25",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "mrirrelevant": {
    "first": "2026-12-25",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "thedebut": {
    "first": "2026-12-25",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "thehungergamessunriseonthereaping": {
    "first": "2026-11-20",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "king": {
    "first": "2026-12-23",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "dada": {
    "first": "2026-12-24",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "btsworldtourariranginjakartaliveviewing": {
    "first": "2026-12-29",
@@ -173,7 +199,15 @@
   },
   "thesecretlivesofbabasegiswives": {
    "first": "2026-12-29",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
+  },
+  "pendulum": {
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  "mysaa": {
+   "first": "2026-12-31",
+   "last": "2026-12-31"
   }
  }
 }
