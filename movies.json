@@ -1,6 +1,19 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "movies": [
+  {
+   "title": "Scream",
+   "opened": "2027-01-01",
+   "poster": "/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg",
+   "rating": "R",
+   "runtime": 112,
+   "genres": [
+    "Crime",
+    "Horror",
+    "Mystery"
+   ],
+   "summary": "A year after the murder of her mother, a teenage girl is terrorized by a masked killer who targets her and her friends by using scary movies as part of a deadly game."
+  },
   {
    "title": "Mysaa",
    "opened": "2026-12-31",
@@ -89,18 +102,6 @@
    "summary": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man to join them, he struggles to conceal his transformations, all the while fighting to save his soul and his family's fate from the evil that lurks within."
   },
   {
-   "title": "Dada",
-   "opened": "2026-12-24",
-   "poster": "/uE3exzMcZxMW4ExaeQH4sdUCLnO.jpg",
-   "rating": "",
-   "runtime": 160,
-   "genres": [
-    "Action",
-    "Drama"
-   ],
-   "summary": "A stylish and uncompromising underworld don aggressively conquers the lawless Mumbai streets, weaponizing his fierce trademark justice to systematically dismantle a lethal corporate criminal syndicate."
-  },
-  {
    "title": "King",
    "opened": "2026-12-23",
    "poster": "/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
@@ -124,70 +125,44 @@
     "Comedy"
    ],
    "summary": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world."
-  },
-  {
-   "title": "Avengers: Doomsday",
-   "opened": "2026-12-18",
-   "poster": "/hMotqODyfCeyKCgZSrjAskZ10zt.jpg",
-   "rating": "PG-13",
-   "runtime": 152,
-   "genres": [
-    "Science Fiction",
-    "Action",
-    "Adventure"
-   ],
-   "summary": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered."
-  },
-  {
-   "title": "Dune: Part Three",
-   "opened": "2026-12-18",
-   "poster": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
-   "rating": "PG-13",
-   "runtime": 151,
-   "genres": [
-    "Science Fiction",
-    "Drama",
-    "Action"
-   ],
-   "summary": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most."
   }
  ],
  "seen": {
   "avengersdoomsday": {
    "first": "2026-12-18",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "jumanjiopenworld": {
    "first": "2026-12-25",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "dunepartthree": {
    "first": "2026-12-18",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "theangrybirdsmovie3": {
    "first": "2026-12-23",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "werwulf": {
    "first": "2026-12-25",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "mrirrelevant": {
    "first": "2026-12-25",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "thedebut": {
    "first": "2026-12-25",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "thehungergamessunriseonthereaping": {
    "first": "2026-11-20",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "king": {
    "first": "2026-12-23",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "dada": {
    "first": "2026-12-24",
@@ -199,15 +174,19 @@
   },
   "thesecretlivesofbabasegiswives": {
    "first": "2026-12-29",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "pendulum": {
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "mysaa": {
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
+  },
+  "scream": {
+   "first": "2027-01-01",
+   "last": "2027-01-01"
   }
  }
 }
